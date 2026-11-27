@@ -1,0 +1,14 @@
+<?php
+
+/**
+ * @file
+ * Install and uninstall of the sender.
+ */
+
+/**
+ * Implements hook_uninstall().
+ */
+function ticket_relay_sender_uninstall(): void {
+  // Destinations hold API keys: they must not outlive the module.
+  \Drupal::state()->delete('ticket_relay.destinations');
+}

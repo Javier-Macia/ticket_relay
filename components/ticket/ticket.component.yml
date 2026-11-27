@@ -1,0 +1,60 @@
+name: 'Ticket page'
+description: 'Ticket details with attachments and conversation.'
+props:
+  type: object
+  properties:
+    back_url:
+      type: string
+    status:
+      type: string
+    status_label:
+      type: string
+    facts:
+      type: array
+      items:
+        type: object
+        properties:
+          label:
+            type: string
+          value:
+            type: string
+    page_url:
+      type: string
+    description:
+      type: string
+    files:
+      type: array
+      items:
+        type: object
+        properties:
+          name:
+            type: string
+          url:
+            type: string
+          image:
+            type: boolean
+    history:
+      type: array
+      items:
+        type: object
+        properties:
+          kind:
+            type: string
+          mine:
+            type: boolean
+          author:
+            type: string
+          date:
+            type: string
+          text:
+            type: string
+slots:
+  reply:
+    title: 'Reply form'
+libraryOverrides:
+  css:
+    component:
+      ticket.css: {}
+      ticket-conversation.css: {}
+  dependencies:
+    - ticket_relay/common

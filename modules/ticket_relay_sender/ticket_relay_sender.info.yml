@@ -1,0 +1,8 @@
+name: 'Ticket Relay: Sender'
+type: module
+description: 'Sends tickets to other websites and shows their status.'
+package: Ticket Relay
+core_version_requirement: ^11.2
+configure: ticket_relay_sender.destinations
+dependencies:
+  - ticket_relay:ticket_relay

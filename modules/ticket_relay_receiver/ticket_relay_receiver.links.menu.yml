@@ -1,0 +1,15 @@
+entity.ticket_relay_source.collection:
+  title: 'Ticket Relay: source websites'
+  description: 'Websites allowed to send tickets.'
+  parent: system.admin_config_services
+  route_name: entity.ticket_relay_source.collection
+ticket_relay_receiver.inbox:
+  title: 'Received tickets'
+  description: 'Tickets received from other websites.'
+  parent: system.admin_content
+  route_name: view.ticket_relay_tickets.page_waiting
+ticket_relay_receiver.report:
+  title: 'Ticket report'
+  description: 'Who sends tickets, how many and when.'
+  parent: system.admin_reports
+  route_name: ticket_relay_receiver.report

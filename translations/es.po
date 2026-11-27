@@ -1,0 +1,563 @@
+# Spanish translation of Ticket Relay.
+msgid ""
+msgstr ""
+"Project-Id-Version: ticket_relay\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n!=1);\n"
+
+msgid "Ticket Relay"
+msgstr "Ticket Relay"
+
+msgid "Shared base for relaying support tickets between websites."
+msgstr "Base común de los tickets de soporte entre webs."
+
+msgid "Ticket page"
+msgstr "Ficha de ticket"
+
+msgid "Ticket details with attachments and conversation."
+msgstr "Detalle de un ticket con adjuntos y conversación."
+
+msgid "Reply form"
+msgstr "Formulario de respuesta"
+
+msgid "Back"
+msgstr "Volver"
+
+msgid "Ticket details"
+msgstr "Datos del ticket"
+
+msgid "Affected URL"
+msgstr "URL afectada"
+
+msgid "Description"
+msgstr "Descripción"
+
+msgid "Attachments"
+msgstr "Adjuntos"
+
+msgid "Conversation"
+msgstr "Conversación"
+
+msgid "Internal note"
+msgstr "Nota interna"
+
+msgid "No replies yet."
+msgstr "Todavía no hay respuestas."
+
+msgid "Ticket board"
+msgstr "Tablero de soporte"
+
+msgid "Tickets in columns by status."
+msgstr "Tickets en columnas por estado."
+
+msgid "Allow dragging cards between columns"
+msgstr "Permite arrastrar las tarjetas entre columnas"
+
+msgid "Columns"
+msgstr "Columnas"
+
+msgid "Status updated."
+msgstr "Estado actualizado."
+
+msgid "The status could not be changed."
+msgstr "No se pudo cambiar el estado."
+
+msgid "Search"
+msgstr "Buscar"
+
+msgid "Title, website or person"
+msgstr "Título, web o persona"
+
+msgid "Type"
+msgstr "Tipo"
+
+msgid "All"
+msgstr "Todos"
+
+msgid "Incident"
+msgstr "Incidencia"
+
+msgid "Task"
+msgstr "Tarea"
+
+msgid "Suggestion"
+msgstr "Sugerencia"
+
+msgid "Priority"
+msgstr "Prioridad"
+
+msgid "High"
+msgstr "Alta"
+
+msgid "Normal"
+msgstr "Normal"
+
+msgid "Low"
+msgstr "Baja"
+
+msgid "No tickets"
+msgstr "Sin tickets"
+
+msgid "High priority"
+msgstr "Prioridad alta"
+
+msgid "Comments"
+msgstr "Comentarios"
+
+msgid "Assignee"
+msgstr "Asignado"
+
+msgid "Files ready: @names"
+msgstr "Archivos preparados: @names"
+
+msgid "You can also paste an image (Ctrl+V)."
+msgstr "También puedes pegar una imagen (Ctrl+V)."
+
+msgid "Capture screen"
+msgstr "Capturar pantalla"
+
+msgid "The capture was not taken."
+msgstr "No se ha hecho la captura."
+
+msgid "The file was not uploaded correctly."
+msgstr "El archivo no se ha subido correctamente."
+
+msgid "Each file allows 5 MB at most."
+msgstr "Cada archivo admite como máximo 5 MB."
+
+msgid "Only PNG, JPG, GIF or WebP images, PDF and text are allowed."
+msgstr "Solo se admiten imágenes PNG, JPG, GIF o WebP, PDF y texto."
+
+msgid "5 files at most each time."
+msgstr "Como máximo 5 archivos cada vez."
+
+msgid "New"
+msgstr "Nueva"
+
+msgid "In progress"
+msgstr "En curso"
+
+msgid "On hold"
+msgstr "En espera"
+
+msgid "Resolved"
+msgstr "Resuelta"
+
+msgid "Ticket Relay: Receiver"
+msgstr "Ticket Relay: receptor"
+
+msgid "Receives tickets from other websites through an API and keeps their history."
+msgstr "Recibe por API los tickets de otras webs y guarda su historial."
+
+msgid "Add source website"
+msgstr "Añadir web emisora"
+
+msgid "Ticket Relay: source websites"
+msgstr "Ticket Relay: webs emisoras"
+
+msgid "Websites allowed to send tickets."
+msgstr "Webs autorizadas a enviar tickets."
+
+msgid "Received tickets"
+msgstr "Soporte recibido"
+
+msgid "Tickets received from other websites."
+msgstr "Tickets recibidos de otras webs."
+
+msgid "Ticket report"
+msgstr "Registro de soporte"
+
+msgid "Who sends tickets, how many and when."
+msgstr "Quién envía tickets, cuántos y cuándo."
+
+msgid "To answer"
+msgstr "Por responder"
+
+msgid "Mine"
+msgstr "Mías"
+
+msgid "Unassigned"
+msgstr "Sin asignar"
+
+msgid "Board"
+msgstr "Tablero"
+
+msgid "Administer source websites"
+msgstr "Administrar webs emisoras"
+
+msgid "Add and disable source websites and generate their API keys."
+msgstr "Dar de alta y desactivar webs emisoras y generar sus claves de la API."
+
+msgid "Manage received tickets"
+msgstr "Gestionar tickets recibidos"
+
+msgid "See tickets from every website, comment on them and change their status."
+msgstr "Ver los tickets de todas las webs, comentarlos y cambiar su estado."
+
+msgid "Source websites"
+msgstr "Webs emisoras"
+
+msgid "Edit source website"
+msgstr "Editar web emisora"
+
+msgid "Ticket"
+msgstr "Ticket"
+
+msgid "Default"
+msgstr "Predeterminado"
+
+msgid "Website"
+msgstr "Web"
+
+msgid "Status"
+msgstr "Estado"
+
+msgid "Waiting for reply"
+msgstr "Espera respuesta"
+
+msgid "Updated"
+msgstr "Actualizado"
+
+msgid "Search in title"
+msgstr "Buscar en el título"
+
+msgid "Filter"
+msgstr "Filtrar"
+
+msgid "Clear filters"
+msgstr "Quitar filtros"
+
+msgid "No tickets have arrived yet."
+msgstr "Todavía no ha llegado ningún ticket."
+
+msgid "Nothing is waiting for a reply."
+msgstr "No hay nada pendiente de respuesta."
+
+msgid "No open tickets are assigned to you."
+msgstr "No tienes tickets abiertos asignados."
+
+msgid "Every open ticket has an assignee."
+msgstr "Todos los tickets abiertos tienen responsable."
+
+msgid "Name"
+msgstr "Nombre"
+
+msgid "URL"
+msgstr "URL"
+
+msgid "Active"
+msgstr "Activa"
+
+msgid "Disabled"
+msgstr "Desactivada"
+
+msgid "New key"
+msgstr "Nueva clave"
+
+msgid "Ticket activity"
+msgstr "Actividad de ticket"
+
+msgid "Kind"
+msgstr "Clase"
+
+msgid "Origin"
+msgstr "Origen"
+
+msgid "Author"
+msgstr "Autor"
+
+msgid "Previous status"
+msgstr "Estado anterior"
+
+msgid "New status"
+msgstr "Estado nuevo"
+
+msgid "Author email"
+msgstr "Correo del autor"
+
+msgid "Comment"
+msgstr "Comentario"
+
+msgid "Date"
+msgstr "Fecha"
+
+msgid "Ticket attachment"
+msgstr "Adjunto de ticket"
+
+msgid "File"
+msgstr "Archivo"
+
+msgid "Size"
+msgstr "Tamaño"
+
+msgid "Source website"
+msgstr "Web emisora"
+
+msgid "Website URL"
+msgstr "URL de la web"
+
+msgid "Key hash"
+msgstr "Hash de la clave"
+
+msgid "Added"
+msgstr "Alta"
+
+msgid "Relayed ticket"
+msgstr "Ticket de soporte"
+
+msgid "Title"
+msgstr "Título"
+
+msgid "Assigned to"
+msgstr "Asignado a"
+
+msgid "Awaiting reply since"
+msgstr "Esperando respuesta desde"
+
+msgid "Created"
+msgstr "Creado"
+
+msgid "- Nobody -"
+msgstr "- Nadie -"
+
+msgid "Reply"
+msgstr "Respuesta"
+
+msgid "The website that sent the ticket will see it, unless it is an internal note."
+msgstr "Lo verá la web que envió el ticket, salvo que sea una nota interna."
+
+msgid "Internal note (only your team sees it)"
+msgstr "Nota interna (solo la ve vuestro equipo)"
+
+msgid "Attach files or screenshots"
+msgstr "Adjuntar archivos o capturas"
+
+msgid "Save"
+msgstr "Guardar"
+
+msgid "Internal notes do not accept attachments: the source website would see them."
+msgstr "Las notas internas no admiten adjuntos: la web emisora los vería."
+
+msgid "Ticket updated."
+msgstr "Ticket actualizado."
+
+msgid "Generate a new key for @name?"
+msgstr "¿Generar una clave nueva para @name?"
+
+msgid "The current key will stop working immediately."
+msgstr "La clave actual dejará de funcionar de inmediato."
+
+msgid "API key (shown only now): @key"
+msgstr "Clave de la API (solo se muestra ahora): @key"
+
+msgid "Source website saved."
+msgstr "Web emisora guardada."
+
+msgid "Awaiting reply"
+msgstr "Pendiente de responder"
+
+msgid "All websites"
+msgstr "Todas las webs"
+
+msgid "Websites"
+msgstr "Webs"
+
+msgid "Export all tickets to CSV"
+msgstr "Exportar todos los tickets a CSV"
+
+msgid "By website"
+msgstr "Por web"
+
+msgid "Tickets"
+msgstr "Tickets"
+
+msgid "Open"
+msgstr "Abiertos"
+
+msgid "Last 30 days"
+msgstr "Últimos 30 días"
+
+msgid "Last submission"
+msgstr "Último envío"
+
+msgid "No websites."
+msgstr "No hay webs."
+
+msgid "By person (50 most active)"
+msgstr "Por persona (50 más activas)"
+
+msgid "No tickets."
+msgstr "No hay tickets."
+
+msgid "Email"
+msgstr "Correo"
+
+msgid "Nobody"
+msgstr "Nadie"
+
+msgid "Status: @from → @to"
+msgstr "Estado: @from → @to"
+
+msgid "Ticket Relay: Sender"
+msgstr "Ticket Relay: emisor"
+
+msgid "Sends tickets to other websites and shows their status."
+msgstr "Envía tickets a otras webs y muestra su estado."
+
+msgid "New ticket"
+msgstr "Nuevo ticket"
+
+msgid "Add destination"
+msgstr "Añadir destino"
+
+msgid "Send tickets and check their status."
+msgstr "Enviar tickets y ver su estado."
+
+msgid "Ticket Relay: destinations"
+msgstr "Ticket Relay: destinos"
+
+msgid "Websites that receive tickets."
+msgstr "Webs a las que se envían tickets."
+
+msgid "Administer ticket destinations"
+msgstr "Administrar destinos de soporte"
+
+msgid "Configure the websites that receive tickets and their keys."
+msgstr "Configurar las webs a las que se envían tickets y sus claves."
+
+msgid "Send and view tickets"
+msgstr "Enviar y consultar tickets"
+
+msgid "Create tickets, see all of this website with their status and comment on them."
+msgstr "Crear tickets, ver todos los de esta web con su estado y comentarlos."
+
+msgid "Ticket destinations"
+msgstr "Destinos de soporte"
+
+msgid "Edit destination"
+msgstr "Editar destino"
+
+msgid "Invalid response."
+msgstr "Respuesta no válida."
+
+msgid "The destination answered @status:"
+msgstr "El destino respondió @status:"
+
+msgid "The attachment could not be downloaded."
+msgstr "No se pudo descargar el adjunto."
+
+msgid "Could not connect to the destination."
+msgstr "No se pudo conectar con el destino."
+
+msgid "Report"
+msgstr "Reportar"
+
+msgid "Still not solved: reopen the ticket"
+msgstr "Sigue sin resolverse: reabrir el ticket"
+
+msgid "Explain in the comment what still fails."
+msgstr "Explica en el comentario qué sigue fallando."
+
+msgid "Attachments and screenshots"
+msgstr "Adjuntos y capturas"
+
+msgid "Up to 5 files of 5 MB: images, PDF or text."
+msgstr "Hasta 5 archivos de 5 MB: imágenes, PDF o texto."
+
+msgid "Add comment"
+msgstr "Comentar"
+
+msgid "Write a comment or attach a file."
+msgstr "Escribe un comentario o adjunta un archivo."
+
+msgid "To reopen, explain what still fails."
+msgstr "Para reabrir, explica qué sigue fallando."
+
+msgid "Sent."
+msgstr "Enviado."
+
+msgid "Delete the destination @name?"
+msgstr "¿Eliminar el destino @name?"
+
+msgid "Delete the destination?"
+msgstr "¿Eliminar el destino?"
+
+msgid "This website's key is removed. Tickets stay at the receiver."
+msgstr "Se borra la clave de esta web. Los tickets siguen en el receptor."
+
+msgid "Destination deleted."
+msgstr "Destino eliminado."
+
+msgid "Receiver website URL"
+msgstr "URL de la web receptora"
+
+msgid "HTTPS only. For example: https://www.example.com"
+msgstr "Solo https. Por ejemplo: https://www.ejemplo.com"
+
+msgid "API key"
+msgstr "Clave de la API"
+
+msgid "Leave empty to keep the current one."
+msgstr "Déjala vacía para conservar la actual."
+
+msgid "The URL must start with https://"
+msgstr "La URL debe empezar por https://"
+
+msgid "If you change the URL, enter the key again."
+msgstr "Si cambias la URL, vuelve a escribir la clave."
+
+msgid "Destination saved and connection checked."
+msgstr "Destino guardado y conexión comprobada."
+
+msgid "Connection"
+msgstr "Conexión"
+
+msgid "Operations"
+msgstr "Operaciones"
+
+msgid "No destinations yet."
+msgstr "Todavía no hay destinos."
+
+msgid "Check connection"
+msgstr "Comprobar conexión"
+
+msgid "Edit"
+msgstr "Editar"
+
+msgid "Delete"
+msgstr "Eliminar"
+
+msgid "Connected to @name."
+msgstr "Conectado con @name."
+
+msgid "No connection to @name. @error"
+msgstr "Sin conexión con @name. @error"
+
+msgid "Affected page (optional)"
+msgstr "Página afectada (opcional)"
+
+msgid "No destination is configured yet."
+msgstr "Todavía no hay ningún destino configurado."
+
+msgid "Send to"
+msgstr "Enviar a"
+
+msgid "- Select -"
+msgstr "- Elige -"
+
+msgid "Send"
+msgstr "Enviar"
+
+msgid "Ticket sent."
+msgstr "Ticket enviado."
+
+msgid "Support replied"
+msgstr "Respuesta de soporte"
+
+msgid "Showing the @count most recent tickets."
+msgstr "Se muestran los @count tickets más recientes."
+
+msgid "Destination"
+msgstr "Destino"

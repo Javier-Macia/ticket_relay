@@ -1,0 +1,94 @@
+/* Shared variables and labels. */
+:root {
+  --ticket-relay-radius: 0.75rem;
+  --ticket-relay-radius-s: 0.5rem;
+  --ticket-relay-border: var(--gin-border-color, #d7d9e0);
+  --ticket-relay-surface: var(--gin-bg-layer, #fff);
+  --ticket-relay-surface-sunken: color-mix(in srgb, var(--ticket-relay-text) 5%, transparent);
+  --ticket-relay-text: var(--gin-color-text, #222330);
+  --ticket-relay-muted: var(--gin-color-text-light, #55565f);
+  --ticket-relay-accent: var(--gin-color-primary, #0550e6);
+  --ticket-relay-focus: var(--gin-color-focus, #26a769);
+  --ticket-relay-shadow: 0 1px 2px rgb(20 20 40 / 8%), 0 1px 6px rgb(20 20 40 / 4%);
+  --ticket-relay-shadow-raised: 0 6px 18px rgb(20 20 40 / 14%);
+}
+
+.ticket-relay-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.125rem 0.625rem;
+  border-radius: 1rem;
+  background: color-mix(in srgb, var(--ticket-relay-chip, #6b7280) 13%, transparent);
+  color: color-mix(in srgb, var(--ticket-relay-chip, #6b7280) 55%, var(--ticket-relay-text));
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+.ticket-relay-chip--incident,
+.ticket-relay-chip--high,
+.ticket-relay-chip--alert {
+  --ticket-relay-chip: #dc2626;
+}
+
+.ticket-relay-chip--task,
+.ticket-relay-chip--new {
+  --ticket-relay-chip: #2563eb;
+}
+
+.ticket-relay-chip--suggestion,
+.ticket-relay-chip--resolved {
+  --ticket-relay-chip: #15803d;
+}
+
+.ticket-relay-chip--in_progress {
+  --ticket-relay-chip: #d97706;
+}
+
+.ticket-relay-chip--on_hold {
+  --ticket-relay-chip: #7c3aed;
+}
+
+.ticket-relay-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin: 0 0 1rem;
+  padding: 0.25rem;
+  border-radius: var(--ticket-relay-radius);
+  background: var(--ticket-relay-surface-sunken);
+}
+
+nav.ticket-relay-tabs + nav.ticket-relay-tabs {
+  background: none;
+  padding-inline: 0;
+}
+
+.ticket-relay-tabs a {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  border-radius: var(--ticket-relay-radius-s);
+  color: var(--ticket-relay-muted);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.ticket-relay-tabs a:hover {
+  color: var(--ticket-relay-text);
+  text-decoration: none;
+}
+
+.ticket-relay-tabs a[aria-current="page"] {
+  background: var(--ticket-relay-surface);
+  box-shadow: var(--ticket-relay-shadow);
+  color: var(--ticket-relay-accent);
+}
+
+.ticket-relay-tabs a:focus-visible,
+.ticket-relay-report-button:focus-visible {
+  outline: 3px solid var(--ticket-relay-focus);
+  outline-offset: 2px;
+}

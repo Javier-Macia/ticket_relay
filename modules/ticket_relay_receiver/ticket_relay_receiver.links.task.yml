@@ -1,0 +1,25 @@
+ticket_relay_receiver.waiting:
+  title: 'To answer'
+  route_name: view.ticket_relay_tickets.page_waiting
+  base_route: view.ticket_relay_tickets.page_waiting
+  weight: 0
+ticket_relay_receiver.mine:
+  title: 'Mine'
+  route_name: view.ticket_relay_tickets.page_mine
+  base_route: view.ticket_relay_tickets.page_waiting
+  weight: 1
+ticket_relay_receiver.unassigned:
+  title: 'Unassigned'
+  route_name: view.ticket_relay_tickets.page_unassigned
+  base_route: view.ticket_relay_tickets.page_waiting
+  weight: 2
+ticket_relay_receiver.all:
+  title: 'All'
+  route_name: view.ticket_relay_tickets.page_all
+  base_route: view.ticket_relay_tickets.page_waiting
+  weight: 3
+ticket_relay_receiver.board:
+  title: 'Board'
+  route_name: ticket_relay_receiver.board
+  base_route: view.ticket_relay_tickets.page_waiting
+  weight: 4

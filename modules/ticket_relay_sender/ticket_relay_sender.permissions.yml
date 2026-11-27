@@ -1,0 +1,7 @@
+administer ticket relay destinations:
+  title: 'Administer ticket destinations'
+  description: 'Configure the websites that receive tickets and their keys.'
+  restrict access: true
+use ticket relay tickets:
+  title: 'Send and view tickets'
+  description: 'Create tickets, see all of this website with their status and comment on them.'

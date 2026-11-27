@@ -1,0 +1,566 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - ticket_relay_receiver
+  module:
+    - ticket_relay_receiver
+    - options
+    - user
+id: ticket_relay_tickets
+label: 'Received tickets'
+module: views
+description: 'Tickets received from other websites.'
+tag: ''
+base_table: ticket_relay_ticket
+base_field: id
+display:
+  default:
+    id: default
+    display_title: Default
+    display_plugin: default
+    position: 0
+    display_options:
+      title: 'Received tickets'
+      css_class: ticket-relay-view
+      fields:
+        title:
+          id: title
+          table: ticket_relay_ticket
+          field: title
+          entity_type: ticket_relay_ticket
+          entity_field: title
+          plugin_id: field
+          label: Ticket
+          type: string
+          settings:
+            link_to_entity: true
+        source:
+          id: source
+          table: ticket_relay_ticket
+          field: source
+          entity_type: ticket_relay_ticket
+          entity_field: source
+          plugin_id: field
+          label: Website
+          type: entity_reference_label
+          settings:
+            link: false
+        type:
+          id: type
+          table: ticket_relay_ticket
+          field: type
+          entity_type: ticket_relay_ticket
+          entity_field: type
+          plugin_id: field
+          label: Type
+          type: list_default
+          settings: {  }
+        priority:
+          id: priority
+          table: ticket_relay_ticket
+          field: priority
+          entity_type: ticket_relay_ticket
+          entity_field: priority
+          plugin_id: field
+          label: Priority
+          type: list_default
+          settings: {  }
+        status:
+          id: status
+          table: ticket_relay_ticket
+          field: status
+          entity_type: ticket_relay_ticket
+          entity_field: status
+          plugin_id: field
+          label: Status
+          type: list_default
+          settings: {  }
+          alter:
+            alter_text: true
+            text: '<span class="ticket-relay-chip ticket-relay-chip--{{ status__value }}">{{ status }}</span>'
+        assignee:
+          id: assignee
+          table: ticket_relay_ticket
+          field: assignee
+          entity_type: ticket_relay_ticket
+          entity_field: assignee
+          plugin_id: field
+          label: Assignee
+          type: entity_reference_label
+          settings:
+            link: false
+          empty: Unassigned
+        waiting_since:
+          id: waiting_since
+          table: ticket_relay_ticket
+          field: waiting_since
+          entity_type: ticket_relay_ticket
+          entity_field: waiting_since
+          plugin_id: field
+          label: 'Waiting for reply'
+          type: timestamp_ago
+          settings:
+            future_format: '@interval'
+            past_format: '@interval ago'
+            granularity: 1
+          empty: '-'
+        changed:
+          id: changed
+          table: ticket_relay_ticket
+          field: changed
+          entity_type: ticket_relay_ticket
+          entity_field: changed
+          plugin_id: field
+          label: Updated
+          type: timestamp_ago
+          settings:
+            future_format: '@interval'
+            past_format: '@interval ago'
+            granularity: 1
+      filters:
+        title:
+          id: title
+          table: ticket_relay_ticket
+          field: title
+          entity_type: ticket_relay_ticket
+          entity_field: title
+          plugin_id: string
+          operator: contains
+          exposed: true
+          expose:
+            operator_id: title_op
+            label: 'Search in title'
+            identifier: title
+            operator: title_op
+        source:
+          id: source
+          table: ticket_relay_ticket
+          field: source
+          entity_type: ticket_relay_ticket
+          entity_field: source
+          plugin_id: in_operator
+          operator: in
+          exposed: true
+          expose:
+            operator_id: source_op
+            label: Website
+            identifier: source
+            operator: source_op
+        type:
+          id: type
+          table: ticket_relay_ticket
+          field: type
+          entity_type: ticket_relay_ticket
+          entity_field: type
+          plugin_id: in_operator
+          operator: in
+          exposed: true
+          expose:
+            operator_id: type_op
+            label: Type
+            identifier: type
+            operator: type_op
+        priority:
+          id: priority
+          table: ticket_relay_ticket
+          field: priority
+          entity_type: ticket_relay_ticket
+          entity_field: priority
+          plugin_id: in_operator
+          operator: in
+          exposed: true
+          expose:
+            operator_id: priority_op
+            label: Priority
+            identifier: priority
+            operator: priority_op
+      sorts:
+        changed:
+          id: changed
+          table: ticket_relay_ticket
+          field: changed
+          entity_type: ticket_relay_ticket
+          entity_field: changed
+          plugin_id: date
+          order: DESC
+      pager:
+        type: full
+        options:
+          items_per_page: 50
+      access:
+        type: perm
+        options:
+          perm: 'manage ticket relay tickets'
+      cache:
+        type: none
+        options: {  }
+      exposed_form:
+        type: basic
+        options:
+          submit_button: Filter
+          reset_button: true
+          reset_button_label: 'Clear filters'
+      style:
+        type: table
+        options:
+          columns:
+            title: title
+            source: source
+            type: type
+            priority: priority
+            status: status
+            assignee: assignee
+            waiting_since: waiting_since
+            changed: changed
+          info:
+            title:
+              sortable: true
+              default_sort_order: asc
+              responsive: ''
+            source:
+              sortable: true
+              default_sort_order: asc
+              responsive: ''
+            type:
+              sortable: false
+              default_sort_order: asc
+              responsive: priority-low
+            priority:
+              sortable: false
+              default_sort_order: asc
+              responsive: priority-medium
+            status:
+              sortable: true
+              default_sort_order: asc
+              responsive: ''
+            assignee:
+              sortable: true
+              default_sort_order: asc
+              responsive: priority-medium
+            waiting_since:
+              sortable: true
+              default_sort_order: asc
+              responsive: ''
+            changed:
+              sortable: true
+              default_sort_order: asc
+              responsive: priority-low
+          default: '-1'
+          class: ''
+      row:
+        type: fields
+      empty:
+        area_text_custom:
+          id: area_text_custom
+          table: views
+          field: area_text_custom
+          plugin_id: text_custom
+          empty: true
+          content: 'No tickets have arrived yet.'
+      use_ajax: false
+  page_waiting:
+    id: page_waiting
+    display_title: 'To answer'
+    display_plugin: page
+    position: 1
+    display_options:
+      path: admin/content/ticket-relay-inbox
+      defaults:
+        filters: false
+        filter_groups: false
+        sorts: false
+        empty: false
+      filters:
+        title:
+          id: title
+          table: ticket_relay_ticket
+          field: title
+          entity_type: ticket_relay_ticket
+          entity_field: title
+          plugin_id: string
+          operator: contains
+          exposed: true
+          expose:
+            operator_id: title_op
+            label: 'Search in title'
+            identifier: title
+            operator: title_op
+        source:
+          id: source
+          table: ticket_relay_ticket
+          field: source
+          entity_type: ticket_relay_ticket
+          entity_field: source
+          plugin_id: in_operator
+          operator: in
+          exposed: true
+          expose:
+            operator_id: source_op
+            label: Website
+            identifier: source
+            operator: source_op
+        type:
+          id: type
+          table: ticket_relay_ticket
+          field: type
+          entity_type: ticket_relay_ticket
+          entity_field: type
+          plugin_id: in_operator
+          operator: in
+          exposed: true
+          expose:
+            operator_id: type_op
+            label: Type
+            identifier: type
+            operator: type_op
+        priority:
+          id: priority
+          table: ticket_relay_ticket
+          field: priority
+          entity_type: ticket_relay_ticket
+          entity_field: priority
+          plugin_id: in_operator
+          operator: in
+          exposed: true
+          expose:
+            operator_id: priority_op
+            label: Priority
+            identifier: priority
+            operator: priority_op
+        waiting_since:
+          id: waiting_since
+          table: ticket_relay_ticket
+          field: waiting_since
+          entity_type: ticket_relay_ticket
+          entity_field: waiting_since
+          plugin_id: date
+          operator: 'not empty'
+      filter_groups:
+        operator: AND
+        groups:
+          1: AND
+      sorts:
+        waiting_since:
+          id: waiting_since
+          table: ticket_relay_ticket
+          field: waiting_since
+          entity_type: ticket_relay_ticket
+          entity_field: waiting_since
+          plugin_id: date
+          order: ASC
+      empty:
+        area_text_custom:
+          id: area_text_custom
+          table: views
+          field: area_text_custom
+          plugin_id: text_custom
+          empty: true
+          content: 'Nothing is waiting for a reply.'
+  page_mine:
+    id: page_mine
+    display_title: Mine
+    display_plugin: page
+    position: 2
+    display_options:
+      path: admin/content/ticket-relay-inbox/mine
+      defaults:
+        filters: false
+        filter_groups: false
+        arguments: false
+        empty: false
+      filters:
+        title:
+          id: title
+          table: ticket_relay_ticket
+          field: title
+          entity_type: ticket_relay_ticket
+          entity_field: title
+          plugin_id: string
+          operator: contains
+          exposed: true
+          expose:
+            operator_id: title_op
+            label: 'Search in title'
+            identifier: title
+            operator: title_op
+        source:
+          id: source
+          table: ticket_relay_ticket
+          field: source
+          entity_type: ticket_relay_ticket
+          entity_field: source
+          plugin_id: in_operator
+          operator: in
+          exposed: true
+          expose:
+            operator_id: source_op
+            label: Website
+            identifier: source
+            operator: source_op
+        type:
+          id: type
+          table: ticket_relay_ticket
+          field: type
+          entity_type: ticket_relay_ticket
+          entity_field: type
+          plugin_id: in_operator
+          operator: in
+          exposed: true
+          expose:
+            operator_id: type_op
+            label: Type
+            identifier: type
+            operator: type_op
+        priority:
+          id: priority
+          table: ticket_relay_ticket
+          field: priority
+          entity_type: ticket_relay_ticket
+          entity_field: priority
+          plugin_id: in_operator
+          operator: in
+          exposed: true
+          expose:
+            operator_id: priority_op
+            label: Priority
+            identifier: priority
+            operator: priority_op
+        status:
+          id: status
+          table: ticket_relay_ticket
+          field: status
+          entity_type: ticket_relay_ticket
+          entity_field: status
+          plugin_id: in_operator
+          operator: 'not in'
+          value:
+            resolved: resolved
+      filter_groups:
+        operator: AND
+        groups:
+          1: AND
+      arguments:
+        assignee:
+          id: assignee
+          table: ticket_relay_ticket
+          field: assignee
+          entity_type: ticket_relay_ticket
+          entity_field: assignee
+          plugin_id: entity_target_id
+          default_action: default
+          default_argument_type: current_user
+      empty:
+        area_text_custom:
+          id: area_text_custom
+          table: views
+          field: area_text_custom
+          plugin_id: text_custom
+          empty: true
+          content: 'No open tickets are assigned to you.'
+  page_unassigned:
+    id: page_unassigned
+    display_title: Unassigned
+    display_plugin: page
+    position: 3
+    display_options:
+      path: admin/content/ticket-relay-inbox/unassigned
+      defaults:
+        filters: false
+        filter_groups: false
+        empty: false
+      filters:
+        title:
+          id: title
+          table: ticket_relay_ticket
+          field: title
+          entity_type: ticket_relay_ticket
+          entity_field: title
+          plugin_id: string
+          operator: contains
+          exposed: true
+          expose:
+            operator_id: title_op
+            label: 'Search in title'
+            identifier: title
+            operator: title_op
+        source:
+          id: source
+          table: ticket_relay_ticket
+          field: source
+          entity_type: ticket_relay_ticket
+          entity_field: source
+          plugin_id: in_operator
+          operator: in
+          exposed: true
+          expose:
+            operator_id: source_op
+            label: Website
+            identifier: source
+            operator: source_op
+        type:
+          id: type
+          table: ticket_relay_ticket
+          field: type
+          entity_type: ticket_relay_ticket
+          entity_field: type
+          plugin_id: in_operator
+          operator: in
+          exposed: true
+          expose:
+            operator_id: type_op
+            label: Type
+            identifier: type
+            operator: type_op
+        priority:
+          id: priority
+          table: ticket_relay_ticket
+          field: priority
+          entity_type: ticket_relay_ticket
+          entity_field: priority
+          plugin_id: in_operator
+          operator: in
+          exposed: true
+          expose:
+            operator_id: priority_op
+            label: Priority
+            identifier: priority
+            operator: priority_op
+        assignee:
+          id: assignee
+          table: ticket_relay_ticket
+          field: assignee
+          entity_type: ticket_relay_ticket
+          entity_field: assignee
+          plugin_id: numeric
+          operator: empty
+        status:
+          id: status
+          table: ticket_relay_ticket
+          field: status
+          entity_type: ticket_relay_ticket
+          entity_field: status
+          plugin_id: in_operator
+          operator: 'not in'
+          value:
+            resolved: resolved
+      filter_groups:
+        operator: AND
+        groups:
+          1: AND
+      empty:
+        area_text_custom:
+          id: area_text_custom
+          table: views
+          field: area_text_custom
+          plugin_id: text_custom
+          empty: true
+          content: 'Every open ticket has an assignee.'
+  page_all:
+    id: page_all
+    display_title: All
+    display_plugin: page
+    position: 4
+    display_options:
+      path: admin/content/ticket-relay-inbox/all

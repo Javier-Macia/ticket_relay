@@ -1,0 +1,104 @@
+/* Board cards. */
+.ticket-relay-board__list {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.625rem;
+  min-height: 4.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Empty column, or no results when filtering. */
+.ticket-relay-board__list:not(:has(.ticket-relay-board__card:not([hidden])))::after {
+  padding: 1.25rem 0.5rem;
+  border: 1px dashed var(--ticket-relay-border);
+  border-radius: var(--ticket-relay-radius-s);
+  color: var(--ticket-relay-muted);
+  content: attr(data-empty);
+  font-size: 0.8125rem;
+  text-align: center;
+}
+
+.ticket-relay-board__card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0.875rem;
+  overflow-wrap: anywhere;
+  border: 1px solid var(--ticket-relay-border);
+  border-radius: var(--ticket-relay-radius-s);
+  background: var(--ticket-relay-surface);
+  box-shadow: var(--ticket-relay-shadow);
+  transition: box-shadow 0.18s ease-out, transform 0.18s ease-out;
+}
+
+.ticket-relay-board__card[hidden] {
+  display: none;
+}
+
+.ticket-relay-board__card:hover {
+  box-shadow: var(--ticket-relay-shadow-raised);
+  transform: translateY(-1px);
+}
+
+.ticket-relay-board__card.sortable-ghost {
+  border-style: dashed;
+  opacity: 0.45;
+}
+
+[data-ticket-relay-board="editable"] .ticket-relay-board__card {
+  cursor: grab;
+}
+
+.ticket-relay-board__title {
+  color: var(--ticket-relay-text);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.35;
+  text-decoration: none;
+}
+
+/* The whole card opens the ticket. */
+.ticket-relay-board__title::after {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  content: "";
+}
+
+.ticket-relay-board__title:hover {
+  color: var(--ticket-relay-accent);
+  text-decoration: none;
+}
+
+.ticket-relay-board__title:focus-visible {
+  outline: none;
+}
+
+.ticket-relay-board__tags,
+.ticket-relay-board__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.75rem;
+}
+
+.ticket-relay-board__tags {
+  gap: 0.375rem;
+}
+
+.ticket-relay-board__meta {
+  color: var(--ticket-relay-muted);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ticket-relay-board__card {
+    transition: none;
+  }
+}

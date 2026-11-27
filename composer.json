@@ -1,0 +1,11 @@
+{
+    "name": "javierms/ticket_relay",
+    "description": "Send support tickets from one Drupal site to another and follow them on a shared board.",
+    "type": "drupal-module",
+    "license": "GPL-2.0-or-later",
+    "keywords": ["drupal", "support", "tickets", "helpdesk", "kanban"],
+    "require": {
+        "php": ">=8.3",
+        "drupal/core": "^11.2"
+    }
+}

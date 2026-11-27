@@ -1,0 +1,10 @@
+ticket_relay_sender.add:
+  title: 'New ticket'
+  route_name: ticket_relay_sender.add
+  appears_on:
+    - ticket_relay_sender.tickets
+ticket_relay_sender.destination_add:
+  title: 'Add destination'
+  route_name: ticket_relay_sender.destination_add
+  appears_on:
+    - ticket_relay_sender.destinations

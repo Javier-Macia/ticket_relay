@@ -1,0 +1,8 @@
+services:
+  Drupal\ticket_relay_sender\DestinationRepository:
+    arguments: ['@state', '@uuid', '@cache_tags.invalidator']
+  Drupal\ticket_relay_sender\RelayClient:
+    arguments: ['@http_client', '@logger.channel.ticket_relay']
+  logger.channel.ticket_relay:
+    parent: logger.channel_base
+    arguments: ['ticket_relay']

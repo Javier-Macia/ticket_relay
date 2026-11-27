@@ -1,0 +1,7 @@
+administer ticket relay sources:
+  title: 'Administer source websites'
+  description: 'Add and disable source websites and generate their API keys.'
+  restrict access: true
+manage ticket relay tickets:
+  title: 'Manage received tickets'
+  description: 'See tickets from every website, comment on them and change their status.'

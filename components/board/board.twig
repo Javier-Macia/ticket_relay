@@ -1,0 +1,51 @@
+<div class="ticket-relay-board-wrapper">
+  <div class="ticket-relay-board__filters" role="search">
+    <label>{{ 'Search'|t }}
+      <input type="search" data-board-filter="text" placeholder="{{ 'Title, website or person'|t }}">
+    </label>
+    <label>{{ 'Type'|t }}
+      <select data-board-filter="type">
+        <option value="">{{ 'All'|t }}</option>
+        <option value="incident">{{ 'Incident'|t }}</option>
+        <option value="task">{{ 'Task'|t }}</option>
+        <option value="suggestion">{{ 'Suggestion'|t }}</option>
+      </select>
+    </label>
+    <label>{{ 'Priority'|t }}
+      <select data-board-filter="priority">
+        <option value="">{{ 'All'|t }}</option>
+        <option value="high">{{ 'High'|t }}</option>
+        <option value="normal">{{ 'Normal'|t }}</option>
+        <option value="low">{{ 'Low'|t }}</option>
+      </select>
+    </label>
+  </div>
+
+  <div class="ticket-relay-board" data-ticket-relay-board="{{ editable ? 'editable' : 'readonly' }}">
+    {% for column in columns %}
+      <section class="ticket-relay-board__column ticket-relay-board__column--{{ column.status }}">
+        <h2 class="ticket-relay-board__heading">{{ column.label }} <span class="ticket-relay-board__count">{{ column.cards|length }}</span></h2>
+        <ul class="ticket-relay-board__list" data-status="{{ column.status }}" data-empty="{{ 'No tickets'|t }}">
+          {% for card in column.cards %}
+            <li class="ticket-relay-board__card ticket-relay-board__card--{{ card.priority }}" data-move-url="{{ card.move_url }}" data-type="{{ card.type }}" data-priority="{{ card.priority }}">
+              <span class="ticket-relay-board__tags">
+                <span class="ticket-relay-chip ticket-relay-chip--{{ card.type }}">{{ card.type_label }}</span>
+                {% if card.priority == 'high' %}<span class="ticket-relay-chip ticket-relay-chip--high">{{ 'High priority'|t }}</span>{% endif %}
+              </span>
+              <a class="ticket-relay-board__title" href="{{ card.url }}" draggable="false">{{ card.title }}</a>
+              <span class="ticket-relay-board__meta">{{ card.meta }}</span>
+              {% if card.comments or card.files or card.assignee %}
+                <span class="ticket-relay-board__meta">
+                  {% if card.comments %}<span>{{ 'Comments'|t }}: {{ card.comments }}</span>{% endif %}
+                  {% if card.files %}<span>{{ 'Attachments'|t }}: {{ card.files }}</span>{% endif %}
+                  {% if card.assignee %}<span>{{ 'Assignee'|t }}: {{ card.assignee }}</span>{% endif %}
+                </span>
+              {% endif %}
+              {% if card.alert %}<span class="ticket-relay-chip ticket-relay-chip--alert">{{ card.alert }}</span>{% endif %}
+            </li>
+          {% endfor %}
+        </ul>
+      </section>
+    {% endfor %}
+  </div>
+</div>

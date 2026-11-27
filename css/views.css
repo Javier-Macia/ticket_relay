@@ -1,0 +1,65 @@
+/* Ticket list built with Views. */
+.ticket-relay-view .views-exposed-form {
+  margin-block: 0 1rem;
+}
+
+.ticket-relay-view .views-table {
+  overflow: hidden;
+  border: 1px solid var(--ticket-relay-border);
+  border-radius: var(--ticket-relay-radius);
+  background: var(--ticket-relay-surface);
+  box-shadow: var(--ticket-relay-shadow);
+}
+
+.ticket-relay-view .views-table td {
+  font-variant-numeric: tabular-nums;
+}
+
+.ticket-relay-view .views-field-title a {
+  display: inline-block;
+  min-height: 1.75rem;
+  color: var(--ticket-relay-text);
+  font-weight: 600;
+}
+
+.ticket-relay-view .view-empty {
+  padding: 2rem 1rem;
+  border: 1px dashed var(--ticket-relay-border);
+  border-radius: var(--ticket-relay-radius);
+  color: var(--ticket-relay-muted);
+  text-align: center;
+}
+
+@media (max-width: 40rem) {
+  .ticket-relay-view .views-table {
+    display: block;
+    overflow-x: auto;
+  }
+}
+
+.ticket-relay-view .views-table th,
+.ticket-relay-view .views-table td {
+  hyphens: manual;
+}
+
+.ticket-relay-view .views-table td.views-field-title {
+  min-width: 14rem;
+}
+
+.ticket-relay-view .views-table td.views-field-source,
+.ticket-relay-view .views-table td.views-field-assignee,
+.ticket-relay-view .views-table td.views-field-changed {
+  white-space: nowrap;
+}
+
+/* The theme styles the "status" column as a publishing status. */
+.ticket-relay-view td.views-field-status::before,
+.ticket-relay-view td.views-field-status span:not(.ticket-relay-chip)::before {
+  content: none;
+}
+
+.ticket-relay-view td.views-field-status span:not(.ticket-relay-chip) {
+  padding: 0;
+  border: 0;
+  background: none;
+}

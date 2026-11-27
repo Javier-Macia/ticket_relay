@@ -1,0 +1,5 @@
+entity.ticket_relay_source.add_form:
+  title: 'Add source website'
+  route_name: entity.ticket_relay_source.add_form
+  appears_on:
+    - entity.ticket_relay_source.collection

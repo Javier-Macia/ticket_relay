@@ -1,0 +1,61 @@
+<article class="ticket-relay-ticket">
+  <div class="ticket-relay-ticket__bar">
+    <a class="ticket-relay-ticket__back" href="{{ back_url }}">{{ 'Back'|t }}</a>
+    <span class="ticket-relay-chip ticket-relay-chip--{{ status }}">{{ status_label }}</span>
+  </div>
+
+  <div class="ticket-relay-ticket__layout">
+    <aside class="ticket-relay-ticket__panel ticket-relay-ticket__aside" aria-label="{{ 'Ticket details'|t }}">
+      <dl class="ticket-relay-ticket__facts">
+        {% for fact in facts %}
+          <div><dt>{{ fact.label }}</dt><dd>{{ fact.value }}</dd></div>
+        {% endfor %}
+        {% if page_url %}
+          <div class="ticket-relay-ticket__wide"><dt>{{ 'Affected URL'|t }}</dt><dd><a href="{{ page_url }}" target="_blank" rel="noopener noreferrer">{{ page_url }}</a></dd></div>
+        {% endif %}
+      </dl>
+    </aside>
+
+    <div class="ticket-relay-ticket__main">
+      <section class="ticket-relay-ticket__panel">
+        <h2 class="ticket-relay-ticket__heading">{{ 'Description'|t }}</h2>
+        <div class="ticket-relay-ticket__description">{{ description }}</div>
+
+        {% if files %}
+          <h2 class="ticket-relay-ticket__heading">{{ 'Attachments'|t }}</h2>
+          <ul class="ticket-relay-ticket__files">
+            {% for file in files %}
+              <li>
+                <a href="{{ file.url }}" target="_blank" rel="noopener">
+                  {% if file.image %}
+                    <img src="{{ file.url }}" alt="" loading="lazy" width="192" height="128">
+                  {% else %}
+                    <span class="ticket-relay-ticket__doc" aria-hidden="true">{{ file.name|split('.')|last|slice(0, 4)|upper }}</span>
+                  {% endif %}
+                  <span>{{ file.name }}</span>
+                </a>
+              </li>
+            {% endfor %}
+          </ul>
+        {% endif %}
+      </section>
+
+      <section>
+        <h2 class="ticket-relay-ticket__heading">{{ 'Conversation'|t }}</h2>
+        <ol class="ticket-relay-ticket__history">
+          {% for entry in history %}
+            <li class="ticket-relay-ticket__entry ticket-relay-ticket__entry--{{ entry.kind }}{{ entry.mine ? ' ticket-relay-ticket__entry--mine' }}">
+              {% if entry.kind == 'note' %}<span class="ticket-relay-chip ticket-relay-chip--in_progress ticket-relay-ticket__flag">{{ 'Internal note'|t }}</span>{% endif %}
+              <span class="ticket-relay-ticket__who"><strong>{{ entry.author }}</strong> · {{ entry.date }}</span>
+              <span class="ticket-relay-ticket__text">{{ entry.text }}</span>
+            </li>
+          {% else %}
+            <li class="ticket-relay-ticket__empty">{{ 'No replies yet.'|t }}</li>
+          {% endfor %}
+        </ol>
+      </section>
+
+      <div class="ticket-relay-ticket__reply">{% block reply %}{% endblock %}</div>
+    </div>
+  </div>
+</article>

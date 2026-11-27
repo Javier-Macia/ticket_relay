@@ -1,0 +1,6 @@
+name: 'Ticket Relay'
+type: module
+description: 'Shared base for relaying support tickets between websites.'
+package: Ticket Relay
+'interface translation project': ticket_relay
+core_version_requirement: ^11.2

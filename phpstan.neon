@@ -1,0 +1,12 @@
+# Local static analysis. Run from the Drupal project root:
+#   vendor/bin/phpstan analyse -c web/modules/contrib/ticket_relay/phpstan.neon
+parameters:
+  level: 6
+  paths:
+    - .
+  excludePaths:
+    - vendor (?)
+    - node_modules (?)
+  ignoreErrors:
+    # Array shapes of Drupal render and form arrays are not worth documenting.
+    - identifier: missingType.iterableValue

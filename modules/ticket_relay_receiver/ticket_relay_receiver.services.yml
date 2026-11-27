@@ -1,0 +1,21 @@
+services:
+  Drupal\ticket_relay_receiver\TicketManager:
+    arguments: ['@entity_type.manager', '@datetime.time']
+  Drupal\ticket_relay_receiver\AttachmentStorage:
+    arguments: ['@entity_type.manager', '@file_system', '@stream_wrapper_manager']
+  Drupal\ticket_relay_receiver\Access\SourceKeyAccessCheck:
+    arguments: ['@entity_type.manager', '@flood']
+    tags:
+      - { name: access_check, applies_to: _ticket_relay_key, needs_incoming_request: true }
+  Drupal\ticket_relay_receiver\EventSubscriber\ApiResponseSubscriber:
+    tags:
+      - { name: event_subscriber }
+  Drupal\ticket_relay_receiver\Api\TicketSerializer:
+    arguments:
+      - '@entity_type.manager'
+      - '@Drupal\ticket_relay_receiver\TicketManager'
+      - '@Drupal\ticket_relay_receiver\AttachmentStorage'
+  Drupal\ticket_relay_receiver\ReportBuilder:
+    arguments: ['@entity_type.manager', '@date.formatter']
+  Drupal\ticket_relay_receiver\StaffList:
+    arguments: ['@entity_type.manager']

@@ -1,0 +1,13 @@
+common:
+  css:
+    component:
+      css/common.css: {}
+      css/actions.css: {}
+      css/views.css: {}
+attachments:
+  js:
+    js/attachments.js: {}
+  dependencies:
+    - core/drupal
+    - core/once
+    - ticket_relay/common

@@ -1,0 +1,57 @@
+name: 'Ticket board'
+description: 'Tickets in columns by status.'
+props:
+  type: object
+  properties:
+    editable:
+      type: boolean
+      title: 'Allow dragging cards between columns'
+    columns:
+      type: array
+      title: 'Columns'
+      items:
+        type: object
+        properties:
+          status:
+            type: string
+          label:
+            type: string
+          cards:
+            type: array
+            items:
+              type: object
+              properties:
+                title:
+                  type: string
+                url:
+                  type: string
+                move_url:
+                  type: string
+                priority:
+                  type: string
+                priority_label:
+                  type: string
+                type_label:
+                  type: string
+                meta:
+                  type: string
+                type:
+                  type: string
+                alert:
+                  type: string
+                assignee:
+                  type: string
+                comments:
+                  type: integer
+                files:
+                  type: integer
+libraryOverrides:
+  css:
+    component:
+      board.css: {}
+      board-cards.css: {}
+  dependencies:
+    - ticket_relay/common
+    - core/drupal
+    - core/once
+    - core/sortable

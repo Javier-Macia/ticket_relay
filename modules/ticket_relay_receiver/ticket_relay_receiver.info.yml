@@ -1,0 +1,12 @@
+name: 'Ticket Relay: Receiver'
+type: module
+description: 'Receives tickets from other websites through an API and keeps their history.'
+package: Ticket Relay
+core_version_requirement: ^11.2
+configure: entity.ticket_relay_source.collection
+dependencies:
+  - ticket_relay:ticket_relay
+  - drupal:file
+  - drupal:options
+  - drupal:user
+  - drupal:views

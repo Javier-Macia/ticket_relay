@@ -1,0 +1,10 @@
+ticket_relay_sender.tickets:
+  title: 'Ticket Relay'
+  description: 'Send tickets and check their status.'
+  parent: system.admin_content
+  route_name: ticket_relay_sender.tickets
+ticket_relay_sender.destinations:
+  title: 'Ticket Relay: destinations'
+  description: 'Websites that receive tickets.'
+  parent: system.admin_config_services
+  route_name: ticket_relay_sender.destinations

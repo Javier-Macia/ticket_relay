@@ -1,0 +1,95 @@
+/* Conversation and reply form. */
+.ticket-relay-ticket__history {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ticket-relay-ticket__entry {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin: 0 1.5rem 0 0;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--ticket-relay-border);
+  border-radius: var(--ticket-relay-radius);
+  background: var(--ticket-relay-surface);
+}
+
+.ticket-relay-ticket__entry--mine {
+  margin: 0 0 0 1.5rem;
+  border-color: color-mix(in srgb, var(--ticket-relay-accent) 30%, transparent);
+  background: color-mix(in srgb, var(--ticket-relay-accent) 8%, var(--ticket-relay-surface));
+}
+
+.ticket-relay-ticket__entry--status {
+  flex-flow: row wrap;
+  justify-content: center;
+  align-self: center;
+  gap: 0 0.75rem;
+  margin: 0;
+  padding-block: 0.375rem;
+  border: 0;
+  background: var(--ticket-relay-surface-sunken);
+  font-size: 0.8125rem;
+  text-align: center;
+}
+
+.ticket-relay-ticket__entry--note {
+  border-style: dashed;
+  border-color: #d97706;
+  background: color-mix(in srgb, #d97706 9%, var(--ticket-relay-surface));
+}
+
+.ticket-relay-ticket__flag {
+  align-self: flex-start;
+}
+
+.ticket-relay-ticket__who,
+.ticket-relay-ticket__empty {
+  color: var(--ticket-relay-muted);
+  font-size: 0.8125rem;
+}
+
+.ticket-relay-ticket__reply {
+  padding: 1.25rem;
+  border: 1px solid var(--ticket-relay-border);
+  border-radius: var(--ticket-relay-radius);
+  background: var(--ticket-relay-surface);
+  box-shadow: var(--ticket-relay-shadow);
+}
+
+.ticket-relay-ticket__reply form {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.ticket-relay-ticket__reply .form-item:first-child,
+.ticket-relay-ticket__reply .ticket-relay-form__row .form-item {
+  margin-top: 0;
+}
+
+.ticket-relay-ticket__reply textarea {
+  box-sizing: border-box;
+  width: 100%;
+}
+
+.ticket-relay-form__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+}
+
+.ticket-relay-form__row > * {
+  flex: 1 1 12rem;
+}
+
+.ticket-relay-form__row select {
+  width: 100%;
+}

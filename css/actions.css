@@ -1,0 +1,56 @@
+/* Floating report button and attachment capture. */
+.ticket-relay-report-button {
+  position: fixed;
+  z-index: 100;
+  right: 1rem;
+  bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 3rem;
+  padding: 0 1.25rem 0 1rem;
+  border: 2px solid #fff;
+  border-radius: 2rem;
+  background: #1d4ed8;
+  box-shadow: 0 8px 22px rgb(10 20 60 / 28%);
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.18s ease-out, transform 0.18s ease-out;
+}
+
+.ticket-relay-report-button::before {
+  width: 1.25rem;
+  height: 1.25rem;
+  background: currentColor;
+  content: "";
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z'/%3E%3Cpath d='M12 7v4M12 14h.01'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.ticket-relay-report-button:hover,
+.ticket-relay-report-button:focus {
+  background: #1e3a8a;
+  color: #fff;
+  text-decoration: none;
+  transform: translateY(-2px);
+}
+
+.ticket-relay-capture {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+  color: var(--ticket-relay-muted);
+  font-size: 0.8125rem;
+}
+
+.ticket-relay-capture .button {
+  margin: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ticket-relay-report-button {
+    transition: none;
+  }
+}

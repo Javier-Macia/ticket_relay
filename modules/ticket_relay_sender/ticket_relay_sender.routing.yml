@@ -1,0 +1,64 @@
+ticket_relay_sender.tickets:
+  path: '/admin/content/ticket-relay'
+  defaults:
+    _controller: '\Drupal\ticket_relay_sender\Controller\BoardController::list'
+    _title: 'Tickets'
+  requirements:
+    _permission: 'use ticket relay tickets'
+
+ticket_relay_sender.add:
+  path: '/admin/content/ticket-relay/add'
+  defaults:
+    _form: '\Drupal\ticket_relay_sender\Form\TicketForm'
+    _title: 'New ticket'
+  requirements:
+    _permission: 'use ticket relay tickets'
+
+ticket_relay_sender.view:
+  path: '/admin/content/ticket-relay/{destination}/{ticket_id}'
+  defaults:
+    _controller: '\Drupal\ticket_relay_sender\Controller\TicketController::view'
+    _title: 'Ticket'
+  requirements:
+    _permission: 'use ticket relay tickets'
+    ticket_id: '\d+'
+
+ticket_relay_sender.destinations:
+  path: '/admin/config/services/ticket-relay-destinations'
+  defaults:
+    _form: '\Drupal\ticket_relay_sender\Form\DestinationsForm'
+    _title: 'Ticket destinations'
+  requirements:
+    _permission: 'administer ticket relay destinations'
+
+ticket_relay_sender.destination_add:
+  path: '/admin/config/services/ticket-relay-destinations/add'
+  defaults:
+    _form: '\Drupal\ticket_relay_sender\Form\DestinationForm'
+    _title: 'Add destination'
+  requirements:
+    _permission: 'administer ticket relay destinations'
+
+ticket_relay_sender.destination_edit:
+  path: '/admin/config/services/ticket-relay-destinations/{destination}/edit'
+  defaults:
+    _form: '\Drupal\ticket_relay_sender\Form\DestinationForm'
+    _title: 'Edit destination'
+  requirements:
+    _permission: 'administer ticket relay destinations'
+
+ticket_relay_sender.destination_delete:
+  path: '/admin/config/services/ticket-relay-destinations/{destination}/delete'
+  defaults:
+    _form: '\Drupal\ticket_relay_sender\Form\DestinationDeleteForm'
+  requirements:
+    _permission: 'administer ticket relay destinations'
+
+ticket_relay_sender.attachment:
+  path: '/admin/content/ticket-relay/{destination}/{ticket_id}/attachment/{attachment_id}'
+  defaults:
+    _controller: '\Drupal\ticket_relay_sender\Controller\TicketController::attachment'
+  requirements:
+    _permission: 'use ticket relay tickets'
+    ticket_id: '\d+'
+    attachment_id: '\d+'

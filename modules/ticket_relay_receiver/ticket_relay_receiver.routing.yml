@@ -1,0 +1,165 @@
+entity.ticket_relay_source.collection:
+  path: '/admin/config/services/ticket-relay-sources'
+  defaults:
+    _entity_list: 'ticket_relay_source'
+    _title: 'Source websites'
+  requirements:
+    _permission: 'administer ticket relay sources'
+
+entity.ticket_relay_source.add_form:
+  path: '/admin/config/services/ticket-relay-sources/add'
+  defaults:
+    _entity_form: 'ticket_relay_source.default'
+    _title: 'Add source website'
+  requirements:
+    _permission: 'administer ticket relay sources'
+
+entity.ticket_relay_source.edit_form:
+  path: '/admin/config/services/ticket-relay-sources/{ticket_relay_source}/edit'
+  defaults:
+    _entity_form: 'ticket_relay_source.default'
+    _title: 'Edit source website'
+  requirements:
+    _permission: 'administer ticket relay sources'
+
+ticket_relay_receiver.source_key:
+  path: '/admin/config/services/ticket-relay-sources/{ticket_relay_source}/key'
+  defaults:
+    _form: '\Drupal\ticket_relay_receiver\Form\RegenerateKeyForm'
+  requirements:
+    _permission: 'administer ticket relay sources'
+  options:
+    parameters:
+      ticket_relay_source:
+        type: 'entity:ticket_relay_source'
+
+# The API requires the key of a source website (SourceKeyAccessCheck).
+# "no_cache" is essential: the page cache does not vary by header and would
+# serve one website the tickets of another.
+ticket_relay_receiver.api.list:
+  path: '/api/ticket-relay/v1/tickets'
+  defaults:
+    _controller: '\Drupal\ticket_relay_receiver\Controller\ApiController::list'
+  methods: [GET]
+  requirements:
+    _ticket_relay_key: 'TRUE'
+  options:
+    no_cache: TRUE
+
+ticket_relay_receiver.api.create:
+  path: '/api/ticket-relay/v1/tickets'
+  defaults:
+    _controller: '\Drupal\ticket_relay_receiver\Controller\ApiWriteController::createTicket'
+  methods: [POST]
+  requirements:
+    _ticket_relay_key: 'TRUE'
+  options:
+    no_cache: TRUE
+
+ticket_relay_receiver.api.view:
+  path: '/api/ticket-relay/v1/tickets/{ticket_id}'
+  defaults:
+    _controller: '\Drupal\ticket_relay_receiver\Controller\ApiController::view'
+  methods: [GET]
+  requirements:
+    _ticket_relay_key: 'TRUE'
+    ticket_id: '\d+'
+  options:
+    no_cache: TRUE
+
+ticket_relay_receiver.api.comment:
+  path: '/api/ticket-relay/v1/tickets/{ticket_id}/comments'
+  defaults:
+    _controller: '\Drupal\ticket_relay_receiver\Controller\ApiWriteController::comment'
+  methods: [POST]
+  requirements:
+    _ticket_relay_key: 'TRUE'
+    ticket_id: '\d+'
+  options:
+    no_cache: TRUE
+
+ticket_relay_receiver.board:
+  path: '/admin/content/ticket-relay-inbox/board'
+  defaults:
+    _controller: '\Drupal\ticket_relay_receiver\Controller\InboxController::board'
+    _title: 'Received tickets'
+  requirements:
+    _permission: 'manage ticket relay tickets'
+
+entity.ticket_relay_ticket.canonical:
+  path: '/admin/content/ticket-relay-inbox/{ticket_relay_ticket}'
+  defaults:
+    _controller: '\Drupal\ticket_relay_receiver\Controller\TicketViewController::view'
+    _title: 'Ticket'
+  requirements:
+    _entity_access: 'ticket_relay_ticket.view'
+    ticket_relay_ticket: '\d+'
+  options:
+    parameters:
+      ticket_relay_ticket:
+        type: 'entity:ticket_relay_ticket'
+
+ticket_relay_receiver.status:
+  path: '/admin/content/ticket-relay-inbox/{ticket_relay_ticket}/status'
+  defaults:
+    _controller: '\Drupal\ticket_relay_receiver\Controller\InboxController::status'
+  methods: [POST]
+  requirements:
+    _entity_access: 'ticket_relay_ticket.update'
+    _csrf_request_header_token: 'TRUE'
+    ticket_relay_ticket: '\d+'
+  options:
+    parameters:
+      ticket_relay_ticket:
+        type: 'entity:ticket_relay_ticket'
+
+ticket_relay_receiver.api.upload:
+  path: '/api/ticket-relay/v1/tickets/{ticket_id}/attachments'
+  defaults:
+    _controller: '\Drupal\ticket_relay_receiver\Controller\ApiWriteController::upload'
+  methods: [POST]
+  requirements:
+    _ticket_relay_key: 'TRUE'
+    ticket_id: '\d+'
+  options:
+    no_cache: TRUE
+
+ticket_relay_receiver.api.download:
+  path: '/api/ticket-relay/v1/tickets/{ticket_id}/attachments/{attachment_id}'
+  defaults:
+    _controller: '\Drupal\ticket_relay_receiver\Controller\ApiController::download'
+  methods: [GET]
+  requirements:
+    _ticket_relay_key: 'TRUE'
+    ticket_id: '\d+'
+    attachment_id: '\d+'
+  options:
+    no_cache: TRUE
+
+ticket_relay_receiver.attachment:
+  path: '/admin/content/ticket-relay-inbox/{ticket_relay_ticket}/attachment/{attachment_id}'
+  defaults:
+    _controller: '\Drupal\ticket_relay_receiver\Controller\TicketViewController::attachment'
+  requirements:
+    _entity_access: 'ticket_relay_ticket.view'
+    ticket_relay_ticket: '\d+'
+    attachment_id: '\d+'
+  options:
+    parameters:
+      ticket_relay_ticket:
+        type: 'entity:ticket_relay_ticket'
+
+ticket_relay_receiver.report:
+  path: '/admin/reports/ticket-relay'
+  defaults:
+    _controller: '\Drupal\ticket_relay_receiver\Controller\ReportController::summary'
+    _title: 'Ticket report'
+  requirements:
+    _permission: 'manage ticket relay tickets'
+
+ticket_relay_receiver.export:
+  path: '/admin/reports/ticket-relay/export'
+  defaults:
+    _controller: '\Drupal\ticket_relay_receiver\Controller\ReportController::export'
+  requirements:
+    _permission: 'manage ticket relay tickets'
